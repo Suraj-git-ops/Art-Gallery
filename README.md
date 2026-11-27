@@ -1,9 +1,16 @@
 # Art Gallery
 
-freelancing work i did and made this interactive art gallery website
+A freelance project featuring an interactive, experiential 3D art gallery website built with Three.js and React.
 
 ## Overview
-Interactive, 3D experiential art gallery portfolio website built with React 19, Three.js, Tailwind CSS, Motion, and Vite. Features interactive 3D flower tunnels, responsive grid layouts, custom video players with audio coordination, and custom contact footer.
+A bespoke interactive art gallery website designed and engineered for a freelance client, combining immersive 3D botanical environments, fluid depth-based scroll choreography, synchronized multimedia, and a responsive contact experience.
+
+## Tech Stack
+- **Framework**: React 19 + TypeScript
+- **3D Graphics**: Three.js
+- **Animations**: Motion (Framer Motion)
+- **Styling**: Tailwind CSS + Container Queries
+- **Build Tool**: Vite
 
 ## Getting Started
 
@@ -12,7 +19,7 @@ Interactive, 3D experiential art gallery portfolio website built with React 19, 
    npm install
    ```
 
-2. **Start development server**:
+2. **Run development server**:
    ```bash
    npm run dev
    ```
