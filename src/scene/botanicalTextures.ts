@@ -128,122 +128,261 @@ export function createFoliageSprigTexture(maxAnisotropy: number): THREE.CanvasTe
 }
 
 /**
- * Generates multi-blossom wildflower spray textures tinted cleanly by vivid per-instance colors.
- * Uses pure white-to-soft-gray luminance gradients so multiplying by instanceColor yields
- * deep, saturated amethyst, tangerine, buttercup gold, and rose-magenta blossoms.
+ * Generates an authentic, high-fidelity daisy wildflower texture matching the reference:
+ * - Elongated spatulate ray petals in two overlapping radial tiers with realistic ribbing,
+ *   subtle central crease, delicate apex notch, and soft contact shadows.
+ * - Vibrant golden-amber central capitulum disc with phyllotaxis spiral florets and fuzzy stamen filaments.
+ * - Clean luminance gradients across petals for vivid, saturated per-instance palette tinting.
  */
 export function createWildflowerTexture(
   variant: 'cosmos' | 'spray',
   maxAnisotropy: number,
 ): THREE.CanvasTexture {
-  const size = 256;
+  const size = 512;
   const [canvas, ctx] = createCanvas(size);
   ctx.clearRect(0, 0, size, size);
 
-  const drawDreamyFlower = (
-    cx: number,
-    cy: number,
-    radius: number,
-    petals: number,
-    rotationOffset: number,
+  const cx = size / 2;
+  const cy = size / 2;
+  const isCosmos = variant === 'cosmos';
+  const flowerRadius = isCosmos ? 236 : 228;
+  const discRadius = isCosmos ? 74 : 69;
+
+  // 1. Soft atmospheric misty bloom behind the daisy
+  const halo = ctx.createRadialGradient(cx, cy, discRadius * 0.4, cx, cy, flowerRadius * 1.05);
+  halo.addColorStop(0, 'rgba(255, 255, 255, 0.45)');
+  halo.addColorStop(0.48, 'rgba(255, 250, 245, 0.18)');
+  halo.addColorStop(0.85, 'rgba(255, 245, 235, 0.04)');
+  halo.addColorStop(1, 'rgba(255, 255, 255, 0)');
+  ctx.fillStyle = halo;
+  ctx.beginPath();
+  ctx.arc(cx, cy, flowerRadius * 1.05, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Helper: draw an authentic daisy ray floret petal with striations and realistic contour
+  const drawPetal = (
+    angle: number,
+    length: number,
+    width: number,
+    isBackLayer: boolean,
   ) => {
     ctx.save();
     ctx.translate(cx, cy);
-    ctx.rotate(rotationOffset);
+    ctx.rotate(angle);
 
-    // 1. Soft dreamy atmospheric misty aura behind each blossom
-    const halo = ctx.createRadialGradient(0, 0, radius * 0.05, 0, 0, radius * 1.48);
-    halo.addColorStop(0, 'rgba(255, 252, 248, 0.68)');
-    halo.addColorStop(0.38, 'rgba(255, 248, 255, 0.34)');
-    halo.addColorStop(0.72, 'rgba(255, 246, 255, 0.11)');
-    halo.addColorStop(1, 'rgba(255, 255, 255, 0)');
-    ctx.fillStyle = halo;
-    ctx.beginPath();
-    ctx.arc(0, 0, radius * 1.48, 0, Math.PI * 2);
-    ctx.fill();
+    const baseR = discRadius * 0.76;
+    const petalLen = length - baseR;
+    const maxW = width;
 
-    // 2. Soft-focus diffused outer watercolor petal veil (macro shallow-DOF feel)
-    ctx.save();
-    ctx.filter = 'blur(4.6px)';
-    for (let i = 0; i < petals; i++) {
-      const a = (i / petals) * Math.PI * 2;
+    // Soft ambient contact shadow on back layer or neighbor petals
+    if (!isBackLayer) {
       ctx.save();
-      ctx.rotate(a);
-
-      const blurGrad = ctx.createRadialGradient(0, -radius * 0.48, radius * 0.04, 0, -radius * 0.56, radius * 0.72);
-      blurGrad.addColorStop(0, 'rgba(255, 255, 255, 0.76)');
-      blurGrad.addColorStop(0.58, 'rgba(255, 255, 255, 0.42)');
-      blurGrad.addColorStop(1, 'rgba(255, 255, 255, 0.0)');
-
-      const w = radius * (petals <= 6 ? 0.5 : 0.39);
+      ctx.filter = 'blur(3.5px)';
+      ctx.fillStyle = 'rgba(15, 12, 20, 0.32)';
       ctx.beginPath();
-      ctx.moveTo(0, -radius * 0.02);
-      ctx.bezierCurveTo(-w, -radius * 0.34, -w * 0.98, -radius * 0.94, 0, -radius * 1.12);
-      ctx.bezierCurveTo(w * 0.98, -radius * 0.94, w, -radius * 0.34, 0, -radius * 0.02);
+      ctx.moveTo(0, -baseR);
+      ctx.bezierCurveTo(
+        -maxW * 0.48, -baseR - petalLen * 0.28,
+        -maxW * 0.62, -baseR - petalLen * 0.72,
+        -maxW * 0.22, -length,
+      );
+      ctx.lineTo(maxW * 0.22, -length);
+      ctx.bezierCurveTo(
+        maxW * 0.62, -baseR - petalLen * 0.72,
+        maxW * 0.48, -baseR - petalLen * 0.28,
+        0, -baseR,
+      );
       ctx.closePath();
-      ctx.fillStyle = blurGrad;
       ctx.fill();
       ctx.restore();
     }
-    ctx.restore();
 
-    // 3. Silky translucent velvety inner petals with feathered mist tips
-    ctx.save();
-    ctx.filter = 'blur(1.9px)';
-    for (let i = 0; i < petals; i++) {
-      const a = (i / petals) * Math.PI * 2 + 0.08;
-      ctx.save();
-      ctx.rotate(a);
-
-      const pGrad = ctx.createLinearGradient(0, 0, 0, -radius * 1.02);
-      pGrad.addColorStop(0, 'rgba(210, 206, 218, 0.88)');
-      pGrad.addColorStop(0.32, 'rgba(248, 246, 252, 0.9)');
-      pGrad.addColorStop(0.72, 'rgba(255, 255, 255, 0.72)');
-      pGrad.addColorStop(1, 'rgba(255, 255, 255, 0.02)');
-
-      const w = radius * (petals <= 6 ? 0.4 : 0.31);
-      ctx.beginPath();
-      ctx.moveTo(0, -radius * 0.04);
-      ctx.bezierCurveTo(-w, -radius * 0.34, -w * 0.94, -radius * 0.86, 0, -radius * 0.98);
-      ctx.bezierCurveTo(w * 0.94, -radius * 0.86, w, -radius * 0.34, 0, -radius * 0.04);
-      ctx.closePath();
-      ctx.fillStyle = pGrad;
-      ctx.fill();
-      ctx.restore();
+    // Smooth white luminance gradient
+    const grad = ctx.createLinearGradient(0, -baseR, 0, -length);
+    if (isBackLayer) {
+      grad.addColorStop(0, 'rgba(202, 198, 208, 0.94)');
+      grad.addColorStop(0.2, 'rgba(232, 230, 238, 0.96)');
+      grad.addColorStop(0.68, 'rgba(244, 242, 248, 0.98)');
+      grad.addColorStop(0.92, 'rgba(250, 248, 252, 0.94)');
+      grad.addColorStop(1, 'rgba(255, 255, 255, 0.88)');
+    } else {
+      grad.addColorStop(0, 'rgba(224, 222, 230, 0.97)');
+      grad.addColorStop(0.18, 'rgba(248, 246, 252, 0.99)');
+      grad.addColorStop(0.65, 'rgba(255, 255, 255, 1.0)');
+      grad.addColorStop(0.94, 'rgba(255, 255, 255, 0.98)');
+      grad.addColorStop(1, 'rgba(255, 255, 255, 0.92)');
     }
-    ctx.restore();
 
-    // 4. Warm diffused glowing stamen heart
-    const coreGrad = ctx.createRadialGradient(0, 0, 0, 0, 0, radius * 0.38);
-    coreGrad.addColorStop(0, 'rgba(255, 254, 242, 0.98)');
-    coreGrad.addColorStop(0.38, 'rgba(255, 238, 172, 0.78)');
-    coreGrad.addColorStop(0.74, 'rgba(255, 216, 128, 0.24)');
-    coreGrad.addColorStop(1, 'rgba(255, 200, 90, 0.0)');
-    ctx.fillStyle = coreGrad;
+    // Authentic daisy spatulate contour (swelling mid-body, rounded tip with micro-dent)
     ctx.beginPath();
-    ctx.arc(0, 0, radius * 0.38, 0, Math.PI * 2);
+    ctx.moveTo(0, -baseR);
+    // Left edge
+    ctx.bezierCurveTo(
+      -maxW * 0.34, -baseR - petalLen * 0.18,
+      -maxW * 0.54, -baseR - petalLen * 0.64,
+      -maxW * 0.38, -baseR - petalLen * 0.92,
+    );
+    // Soft rounded apex with subtle central dip
+    ctx.bezierCurveTo(
+      -maxW * 0.28, -length - 0.5,
+      -maxW * 0.08, -length + 1.5,
+      0, -length + 0.4,
+    );
+    ctx.bezierCurveTo(
+      maxW * 0.08, -length + 1.5,
+      maxW * 0.28, -length - 0.5,
+      maxW * 0.38, -baseR - petalLen * 0.92,
+    );
+    // Right edge
+    ctx.bezierCurveTo(
+      maxW * 0.54, -baseR - petalLen * 0.64,
+      maxW * 0.34, -baseR - petalLen * 0.18,
+      0, -baseR,
+    );
+    ctx.closePath();
+    ctx.fillStyle = grad;
     ctx.fill();
 
+    // Delicate ray floret surface ribs & highlights
+    ctx.save();
+    ctx.lineCap = 'round';
+
+    // 1. Center trough shadow
+    ctx.beginPath();
+    ctx.moveTo(0, -baseR - petalLen * 0.1);
+    ctx.lineTo(0, -baseR - petalLen * 0.94);
+    ctx.strokeStyle = isBackLayer ? 'rgba(168, 162, 178, 0.32)' : 'rgba(188, 184, 198, 0.34)';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    // 2. Left and right soft ridges (cupped 3D curvature)
+    ctx.beginPath();
+    ctx.moveTo(-maxW * 0.18, -baseR - petalLen * 0.14);
+    ctx.bezierCurveTo(-maxW * 0.24, -baseR - petalLen * 0.5, -maxW * 0.2, -baseR - petalLen * 0.82, -maxW * 0.1, -baseR - petalLen * 0.95);
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.52)';
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(maxW * 0.18, -baseR - petalLen * 0.14);
+    ctx.bezierCurveTo(maxW * 0.24, -baseR - petalLen * 0.5, maxW * 0.2, -baseR - petalLen * 0.82, maxW * 0.1, -baseR - petalLen * 0.95);
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.52)';
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+
+    // Subtle outer margin highlights
+    ctx.beginPath();
+    ctx.moveTo(-maxW * 0.32, -baseR - petalLen * 0.35);
+    ctx.bezierCurveTo(-maxW * 0.46, -baseR - petalLen * 0.65, -maxW * 0.32, -baseR - petalLen * 0.88, -maxW * 0.22, -baseR - petalLen * 0.96);
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+    ctx.lineWidth = 0.8;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(maxW * 0.32, -baseR - petalLen * 0.35);
+    ctx.bezierCurveTo(maxW * 0.46, -baseR - petalLen * 0.65, maxW * 0.32, -baseR - petalLen * 0.88, maxW * 0.22, -baseR - petalLen * 0.96);
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+    ctx.lineWidth = 0.8;
+    ctx.stroke();
+
+    ctx.restore();
     ctx.restore();
   };
 
-  if (variant === 'cosmos') {
-    drawDreamyFlower(128, 122, 60, 8, 0.2);
-    drawDreamyFlower(64, 166, 40, 7, 0.9);
-    drawDreamyFlower(192, 82, 38, 7, 1.4);
-    drawDreamyFlower(78, 74, 34, 6, 2.1);
-    drawDreamyFlower(184, 174, 36, 7, 0.6);
-  } else {
-    drawDreamyFlower(128, 118, 36, 6, 0.1);
-    drawDreamyFlower(74, 80, 29, 5, 0.7);
-    drawDreamyFlower(180, 86, 31, 6, 1.2);
-    drawDreamyFlower(82, 166, 33, 5, 1.8);
-    drawDreamyFlower(176, 172, 30, 6, 2.3);
-    drawDreamyFlower(132, 196, 26, 5, 0.5);
-    drawDreamyFlower(126, 54, 24, 5, 1.5);
-    drawDreamyFlower(48, 126, 24, 5, 2.6);
-    drawDreamyFlower(206, 134, 24, 5, 0.9);
+  // Layer 1: Back petals - beautifully interleaved
+  const backCount = isCosmos ? 18 : 16;
+  const backAngleOffset = Math.PI / backCount + (isCosmos ? 0.05 : 0.28);
+  for (let i = 0; i < backCount; i++) {
+    const angle = (i / backCount) * Math.PI * 2 + backAngleOffset + Math.sin(i * 3.3) * 0.015;
+    const len = flowerRadius * (0.93 + Math.sin(i * 4.2) * 0.035);
+    const w = 48 + Math.cos(i * 2.7) * 4;
+    drawPetal(angle, len, w, true);
   }
+
+  // Layer 2: Front petals - overlapping generously
+  const frontCount = isCosmos ? 20 : 18;
+  const frontAngleOffset = isCosmos ? 0.02 : 0.25;
+  for (let i = 0; i < frontCount; i++) {
+    const angle = (i / frontCount) * Math.PI * 2 + frontAngleOffset + Math.sin(i * 3.7) * 0.02;
+    const len = flowerRadius * (0.97 + Math.sin(i * 5.1) * 0.03);
+    const w = 52 + Math.cos(i * 3.3) * 4;
+    drawPetal(angle, len, w, false);
+  }
+
+  // 3. Central Disc - Capitulum (Golden Sunflower/Daisy Core)
+  // 3a. Deep amber under-glow cushion
+  const discBase = ctx.createRadialGradient(cx, cy, discRadius * 0.45, cx, cy, discRadius * 1.06);
+  discBase.addColorStop(0, '#e89400');
+  discBase.addColorStop(0.68, '#c76e00');
+  discBase.addColorStop(0.88, '#914500');
+  discBase.addColorStop(1, 'rgba(120, 50, 0, 0.0)');
+  ctx.fillStyle = discBase;
+  ctx.beginPath();
+  ctx.arc(cx, cy, discRadius * 1.08, 0, Math.PI * 2);
+  ctx.fill();
+
+  // 3b. Dense fuzzy tubular floret fringe collar spilling onto petal roots
+  const fringeCount = isCosmos ? 108 : 96;
+  for (let i = 0; i < fringeCount; i++) {
+    const a = (i / fringeCount) * Math.PI * 2 + Math.sin(i * 9) * 0.03;
+    const rInner = discRadius * (0.84 + Math.sin(i * 6) * 0.05);
+    const rOuter = discRadius * (1.12 + Math.cos(i * 8) * 0.07);
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(a);
+    ctx.beginPath();
+    ctx.moveTo(0, -rInner);
+    ctx.lineTo((i % 2 === 0 ? 1.2 : -1.2) * (1 + Math.sin(i * 4) * 0.3), -rOuter);
+    ctx.strokeStyle = i % 4 === 0 ? '#ffea3b' : (i % 2 === 0 ? '#ffb300' : '#d97706');
+    ctx.lineWidth = 1.8;
+    ctx.lineCap = 'round';
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // 3c. Phyllotaxis Spiral Packed Disc Florets
+  const floretCount = isCosmos ? 310 : 270;
+  const goldenAngle = Math.PI * (3 - Math.sqrt(5)); // 137.507... degrees
+  for (let n = 1; n <= floretCount; n++) {
+    const r = Math.sqrt(n / floretCount) * (discRadius * 0.94);
+    const theta = n * goldenAngle;
+    const fx = cx + Math.cos(theta) * r;
+    const fy = cy + Math.sin(theta) * r;
+
+    const normR = r / discRadius; // 0 to 1
+    const floretR = 1.9 + normR * 1.5;
+
+    const fGrad = ctx.createRadialGradient(fx - floretR * 0.35, fy - floretR * 0.4, 0.2, fx, fy, floretR);
+    if (normR < 0.3) {
+      fGrad.addColorStop(0, '#ffd84d');
+      fGrad.addColorStop(0.42, '#e09400');
+      fGrad.addColorStop(1, '#8f4a00');
+    } else if (normR < 0.72) {
+      fGrad.addColorStop(0, '#fff57a');
+      fGrad.addColorStop(0.45, '#ffb800');
+      fGrad.addColorStop(1, '#a85a00');
+    } else {
+      fGrad.addColorStop(0, '#ffff9e');
+      fGrad.addColorStop(0.42, '#ffcc00');
+      fGrad.addColorStop(1, '#bf7000');
+    }
+
+    ctx.beginPath();
+    ctx.arc(fx, fy, floretR, 0, Math.PI * 2);
+    ctx.fillStyle = fGrad;
+    ctx.fill();
+  }
+
+  // 3d. Warm sunlit dome sheen across top-left of central disc
+  const domeHighlight = ctx.createRadialGradient(cx - discRadius * 0.25, cy - discRadius * 0.3, 3, cx, cy, discRadius * 0.88);
+  domeHighlight.addColorStop(0, 'rgba(255, 255, 230, 0.32)');
+  domeHighlight.addColorStop(0.45, 'rgba(255, 238, 140, 0.12)');
+  domeHighlight.addColorStop(1, 'rgba(255, 200, 40, 0)');
+  ctx.fillStyle = domeHighlight;
+  ctx.beginPath();
+  ctx.arc(cx, cy, discRadius * 0.95, 0, Math.PI * 2);
+  ctx.fill();
 
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;

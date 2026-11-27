@@ -137,8 +137,8 @@ function buildFlowerBouquetGeometry(size: number): THREE.BufferGeometry {
   const indices: number[] = [];
 
   const cards = [
-    { rotY: 0, rotX: -0.18, yOff: 0, s: 1.0 },
-    { rotY: Math.PI * 0.45, rotX: 0.2, yOff: 0.06, s: 0.88 },
+    { xOff: 0, yOff: 0, zOff: 0.02, rotY: 0, rotX: -0.12, s: 1.0 },
+    { xOff: size * 0.16, yOff: size * 0.14, zOff: -size * 0.06, rotY: 0.14, rotX: 0.12, s: 0.72 },
   ];
 
   const euler = new THREE.Euler();
@@ -166,7 +166,7 @@ function buildFlowerBouquetGeometry(size: number): THREE.BufferGeometry {
 
     for (let i = 0; i < 4; i++) {
       v.set(pts[i][0], pts[i][1], pts[i][2]).applyQuaternion(quat);
-      positions.push(v.x, v.y + c.yOff, v.z);
+      positions.push(v.x + c.xOff, v.y + c.yOff, v.z + c.zOff);
       uvs.push(cardUvs[i][0], cardUvs[i][1]);
       cardIndices.push(p);
     }
@@ -421,15 +421,20 @@ function createBotanicalShaderMaterial(
         if (uIsFlower > 0.5) {
           float orbMix = smoothstep(0.08, 0.78, vHoverMorph);
 
-          // 1. Rest-state soft dreamy wildflower texture
+          // 1. Rest-state soft dreamy daisy wildflower texture
           vec4 tex = texture2D(uMap, vUv);
           float softAlpha = smoothstep(0.04, 0.62, tex.a);
-          float luma = dot(tex.rgb, vec3(0.299, 0.587, 0.114));
+          float centerDist = length(vUv - vec2(0.5));
+          float isDisc = 1.0 - smoothstep(0.125, 0.165, centerDist);
+
           vec3 dreamyTint = mix(vInstColor, vec3(1.0, 0.96, 0.98), 0.18);
-          vec3 baseColor = tex.rgb * dreamyTint;
-          vec3 stamenGlow = vec3(1.0, 0.94, 0.72) * smoothstep(0.86, 1.0, luma) * 0.42;
+          vec3 petalColor = tex.rgb * dreamyTint;
+          vec3 discColor = tex.rgb * mix(vec3(1.0), dreamyTint, 0.15);
+          vec3 baseColor = mix(petalColor, discColor, isDisc);
+
+          vec3 stamenGlow = vec3(1.0, 0.94, 0.72) * isDisc * 0.28;
           vec3 hoverDewGlow = vec3(1.0, 0.96, 0.88) * vCursorHover * 0.085;
-          vec3 litFlower = baseColor * (0.76 + vLightBoost * 0.58 + vCursorHover * 0.24) + stamenGlow + hoverDewGlow;
+          vec3 litFlower = baseColor * (0.78 + vLightBoost * 0.56 + vCursorHover * 0.24) + stamenGlow + hoverDewGlow;
           vec3 flowerRgb = mix(fogColor, litFlower, fogged);
           float flowerAlpha = softAlpha * (0.15 + 0.85 * fogged);
 
