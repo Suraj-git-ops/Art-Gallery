@@ -1025,8 +1025,10 @@ export const UX_PORTFOLIO_CARDS: UxCardData[] = [
     id: 'ux-ride',
     title: 'Searching in Progress - Ride Experience',
     videoUrl: '/videos/Co-Ride_1.mp4',
-    aspectClassName: 'aspect-[3/4]',
+    aspectClassName: 'aspect-[1080/762]',
     type: 'ride',
+    objectFitClassName: 'object-contain object-center',
+    cardBg: '#ffffff',
   },
   {
     id: 'ux-brand',
