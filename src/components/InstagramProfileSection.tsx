@@ -903,7 +903,7 @@ function ShowcaseVideo({ isDimmed = false }: { isDimmed?: boolean }) {
     const video = videoRef.current;
     if (!video) return;
 
-    // Fix React muted property bug: explicitly set muted on the DOM element
+    // Fix React muted property: explicitly set muted on the DOM element
     video.defaultMuted = true;
     video.muted = true;
     setIsMuted(true);
@@ -912,7 +912,6 @@ function ShowcaseVideo({ isDimmed = false }: { isDimmed?: boolean }) {
       const p = video.play();
       if (p !== undefined) {
         p.catch(() => {
-          // If browser policy blocks autoplay before interaction, unlock on first interaction
           const unlock = () => {
             if (video) {
               video.muted = true;
@@ -937,15 +936,13 @@ function ShowcaseVideo({ isDimmed = false }: { isDimmed?: boolean }) {
     };
   }, []);
 
-  // When any other video is hovered and playing, pause and mute ShowcaseVideo
+  // Control playback based on dimming
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
 
     if (isDimmed) {
       video.pause();
-      video.muted = true;
-      setIsMuted(true);
     } else {
       const p = video.play();
       if (p !== undefined) {
@@ -969,6 +966,7 @@ function ShowcaseVideo({ isDimmed = false }: { isDimmed?: boolean }) {
   return (
     <div
       className="group relative aspect-video aspect-[16/9] w-full overflow-hidden bg-[#0a0a0a] rounded-[4px] border border-white/10 hover:border-[#ffd51c]/40 shadow-2xl transition-all duration-300 cursor-default"
+      style={{ transform: 'translateZ(0)' }}
     >
       <video
         ref={videoRef}
@@ -981,10 +979,8 @@ function ShowcaseVideo({ isDimmed = false }: { isDimmed?: boolean }) {
         disablePictureInPicture
         disableRemotePlayback
         className="h-full w-full object-cover object-center select-none group-hover:brightness-[1.06] transition-all duration-300"
-      >
-        <source src="/WE.mp4" type="video/mp4" />
-        <source src="/showcase_practice.mp4" type="video/mp4" />
-      </video>
+        style={{ transform: 'translateZ(0)', willChange: 'transform' }}
+      />
 
       {/* Mute/Unmute Toggle Button at Bottom Right - Just the bare icon, no round background or border */}
       <button
@@ -1088,6 +1084,7 @@ function UxPortfolioCardItem({
     playVideo();
     video.addEventListener('loadeddata', playVideo);
     video.addEventListener('canplay', playVideo);
+
     return () => {
       video.removeEventListener('loadeddata', playVideo);
       video.removeEventListener('canplay', playVideo);
@@ -1101,8 +1098,6 @@ function UxPortfolioCardItem({
 
     if (isDimmed) {
       video.pause();
-      video.muted = true;
-      setIsMuted(true);
     } else {
       const p = video.play();
       if (p !== undefined) {
@@ -1145,7 +1140,7 @@ function UxPortfolioCardItem({
     <div
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      style={card.cardBg ? { backgroundColor: card.cardBg } : undefined}
+      style={card.cardBg ? { backgroundColor: card.cardBg, transform: 'translateZ(0)' } : { transform: 'translateZ(0)' }}
       className={`group relative w-full overflow-hidden rounded-xl sm:rounded-2xl border border-white/12 hover:border-[#ffd51c]/40 bg-[#0a0a0a] shadow-2xl transition-all duration-300 ${
         card.aspectClassName
       } ${isDimmed ? 'opacity-35 scale-[0.99]' : 'opacity-100 hover:scale-[1.01]'}`}
@@ -1165,6 +1160,7 @@ function UxPortfolioCardItem({
             className={`h-full w-full select-none group-hover:brightness-[1.06] transition-all duration-300 ${
               card.objectFitClassName || 'object-cover object-center'
             }`}
+            style={{ transform: 'translateZ(0)', willChange: 'transform' }}
           />
         </div>
       ) : (
