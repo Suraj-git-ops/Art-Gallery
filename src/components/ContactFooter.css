@@ -1,0 +1,341 @@
+@font-face {
+  font-family: 'FooterMincho';
+  src: url('/footer-assets/biz-udpmincho-latin-400-normal.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'FooterMincho';
+  src: url('/footer-assets/biz-udpmincho-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'FooterGothic';
+  src: url('/footer-assets/biz-udpgothic-latin-400-normal.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'FooterGothic';
+  src: url('/footer-assets/biz-udpgothic-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'FooterInter';
+  src: url('/footer-assets/inter-latin-300-normal.woff2') format('woff2');
+  font-weight: 300;
+  font-display: swap;
+}
+
+.custom-footer {
+  container-type: inline-size;
+  background: #ffc200;
+  color: #000;
+  font-family: FooterGothic, sans-serif;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.custom-footer * {
+  box-sizing: border-box;
+}
+
+.custom-footer .frame {
+  font-size: calc(100cqw / 1432);
+  position: relative;
+  height: 536em;
+  overflow: hidden;
+}
+
+.custom-footer .invite {
+  position: absolute;
+  left: 80em;
+  top: 122em;
+  width: 421em;
+}
+
+.custom-footer h1 {
+  margin: 0;
+  width: 6.531em;
+  color: #111;
+  font: 400 49.914em/1.5 FooterMincho, serif;
+}
+
+.custom-footer h1 strong {
+  display: block;
+}
+
+.custom-footer form {
+  margin-top: 32em;
+  position: relative;
+  overflow: hidden;
+  background: #ffe97c;
+}
+
+.custom-footer .email-entry {
+  padding: 12em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: transform 600ms ease-in;
+}
+
+.custom-footer .email-reply {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 0.6em;
+  font: 300 20em/1.5 FooterInter, sans-serif;
+  transform: translateX(-100%);
+  pointer-events: none;
+}
+
+.custom-footer .submitted .email-entry {
+  transform: translateX(100%);
+}
+
+.custom-footer .submitted .email-reply {
+  transform: translateX(0);
+  transition: transform 550ms ease-out 600ms;
+}
+
+.custom-footer input {
+  width: 85%;
+  min-width: 0;
+  border: 0;
+  background: transparent !important;
+  color: inherit;
+  padding: 0;
+  font: 300 20em/1.5 FooterInter, sans-serif;
+  outline: none !important;
+  box-shadow: none !important;
+  -webkit-appearance: none;
+  appearance: none;
+  border-radius: 0;
+}
+
+.custom-footer input:focus,
+.custom-footer input:active {
+  background: transparent !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Eliminate browser autofill / autocomplete white/blue highlight box */
+.custom-footer input:-webkit-autofill,
+.custom-footer input:-webkit-autofill:hover, 
+.custom-footer input:-webkit-autofill:focus, 
+.custom-footer input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #ffe97c inset !important;
+  box-shadow: 0 0 0 1000px #ffe97c inset !important;
+  -webkit-text-fill-color: #000 !important;
+  caret-color: #000 !important;
+  transition: background-color 50000s ease-in-out 0s;
+}
+
+.custom-footer input:autofill,
+.custom-footer input:autofill:hover, 
+.custom-footer input:autofill:focus, 
+.custom-footer input:autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #ffe97c inset !important;
+  box-shadow: 0 0 0 1000px #ffe97c inset !important;
+  -webkit-text-fill-color: #000 !important;
+  caret-color: #000 !important;
+  transition: background-color 50000s ease-in-out 0s;
+}
+
+.custom-footer input::placeholder {
+  color: inherit;
+  opacity: 1;
+}
+
+.custom-footer .invite input:focus {
+  outline: none;
+}
+
+.custom-footer button.submit-btn {
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  background: none;
+  align-self: stretch;
+  width: 25em;
+  font-size: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.custom-footer button.submit-btn img {
+  display: block;
+  width: 25.65em;
+  height: 16.14em;
+  animation: email-arrow 3s ease-in-out infinite;
+}
+
+@keyframes email-arrow {
+  0%, 100% {
+    transform: translateX(-3em);
+  }
+  50% {
+    transform: translateX(3em);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .custom-footer button.submit-btn img {
+    animation: none;
+  }
+  .custom-footer .email-entry,
+  .custom-footer .submitted .email-reply {
+    transition: none;
+  }
+}
+
+.custom-footer .outline {
+  position: absolute;
+  left: 602.75em;
+  top: 141.03em;
+  width: 226.787em;
+  height: 300.16em;
+  border: 31.684em solid #ffd400 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  transform: rotate(-0.09deg);
+}
+
+.custom-footer .crop {
+  position: absolute;
+  left: 657em;
+  top: 194em;
+  width: 249em;
+  height: 248em;
+  overflow: hidden;
+}
+
+.custom-footer .crop img {
+  position: absolute;
+  left: -389em;
+  top: -134em;
+  width: 1080em;
+  height: 582em;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: cover;
+}
+
+.custom-footer .crop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 0.2);
+}
+
+.custom-footer dl {
+  position: absolute;
+  left: 1003em;
+  top: 122em;
+  width: 349em;
+  margin: 0;
+  display: grid;
+  gap: 40em;
+}
+
+.custom-footer dt {
+  font-size: 16em;
+  line-height: 1;
+  opacity: 0.7;
+}
+
+.custom-footer dd {
+  margin: 0;
+  padding-top: 0.35em;
+  font-size: 20em;
+  line-height: 1;
+  font-weight: 700;
+}
+
+.custom-footer a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.custom-footer a:is(:hover, :active, :focus-visible) {
+  color: #fff;
+}
+
+.custom-footer .top {
+  white-space: nowrap;
+  position: absolute;
+  right: 1.12%;
+  bottom: 3.17%;
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  font-size: 13em;
+  line-height: 1;
+  color: rgb(0 0 0 / 0.7);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: color 180ms ease, opacity 180ms ease;
+}
+
+.custom-footer .top span {
+  font-size: 1.2em;
+  color: inherit;
+  transition: inherit;
+}
+
+.custom-footer .top:is(:hover, :active, :focus-visible) {
+  color: #fff;
+  opacity: 1;
+}
+
+@container (max-width: 650px) {
+  .custom-footer .frame {
+    font-size: 1px;
+    height: auto;
+    padding: 48px 24px 24px;
+    display: grid;
+    gap: 36px;
+  }
+  .custom-footer .invite,
+  .custom-footer dl,
+  .custom-footer .top {
+    position: static;
+    width: auto;
+  }
+  .custom-footer h1 {
+    font-size: 40px;
+  }
+  .custom-footer form {
+    margin-top: 20px;
+  }
+  .custom-footer .art {
+    position: relative;
+    height: 238px;
+    font-size: 0.78px;
+  }
+  .custom-footer .outline {
+    left: 0;
+    top: 0;
+  }
+  .custom-footer .crop {
+    left: 54em;
+    top: 53em;
+  }
+  .custom-footer dl {
+    gap: 24px;
+  }
+  .custom-footer dd {
+    line-height: 1.2;
+  }
+  .custom-footer .top {
+    justify-self: end;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Lumen Botanical — Regenerative Spatial Studio",
+  "description": "An interactive 3D depth-scroll nocturnal botanical journey exploring creative innovation for a regenerative future.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
