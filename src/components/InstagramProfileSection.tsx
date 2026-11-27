@@ -1008,7 +1008,7 @@ export interface UxCardData {
   title: string;
   videoUrl?: string; // Attach video file here (e.g. '/videos/my_video.mp4')
   aspectClassName: string;
-  type: 'human' | 'ride' | 'brand' | 'review';
+  type: 'human' | 'ride' | 'brand' | 'review' | 'container';
   objectFitClassName?: string;
   cardBg?: string;
 }
@@ -1043,6 +1043,15 @@ export const UX_PORTFOLIO_CARDS: UxCardData[] = [
     videoUrl: '/videos/cine_suggest.mp4',
     aspectClassName: 'aspect-[16/10]',
     type: 'review',
+  },
+  {
+    id: 'ux-container',
+    title: 'Container - Visual Storytelling & Interaction Design',
+    videoUrl: '/videos/Container_1.mp4',
+    aspectClassName: 'aspect-[1390/550]',
+    type: 'container',
+    objectFitClassName: 'object-cover object-center',
+    cardBg: '#0a0a0a',
   },
 ];
 
@@ -1626,7 +1635,7 @@ export function InstagramProfileSection({
 
               {/* 4 Cards Bento Grid Below View My UX Portfolio Button */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 md:gap-6 w-full">
-                {/* Column 1 (Left): Card 1 (Landscape) + Card 2 (Portrait) */}
+                {/* Column 1 (Left): Card 1 (Landscape) + Card 2 (Co-Ride) + Card 5 (Container) */}
                 <div className="flex flex-col gap-4 sm:gap-5 md:gap-6 w-full">
                   <UxPortfolioCardItem
                     card={UX_PORTFOLIO_CARDS[0]}
@@ -1640,6 +1649,14 @@ export function InstagramProfileSection({
                     onHoverStart={() => setHoveredCardId(UX_PORTFOLIO_CARDS[1].id)}
                     onHoverEnd={() => setHoveredCardId(null)}
                   />
+                  {UX_PORTFOLIO_CARDS[4] && (
+                    <UxPortfolioCardItem
+                      card={UX_PORTFOLIO_CARDS[4]}
+                      isDimmed={isAnyHovered && hoveredCardId !== UX_PORTFOLIO_CARDS[4].id}
+                      onHoverStart={() => setHoveredCardId(UX_PORTFOLIO_CARDS[4].id)}
+                      onHoverEnd={() => setHoveredCardId(null)}
+                    />
+                  )}
                 </div>
 
                 {/* Column 2 (Right): Card 3 (Portrait) + Card 4 (Landscape) */}
