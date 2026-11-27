@@ -1411,7 +1411,7 @@ export function InstagramProfileSection({
         {/* 4 Action Buttons */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 md:gap-5 pb-10 sm:pb-14 w-full animate-about-stagger-2">
           <ProfileActionButton
-            href="https://instagram.com"
+            href="https://www.instagram.com/with_spark_/"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -1419,7 +1419,7 @@ export function InstagramProfileSection({
           </ProfileActionButton>
 
           <ProfileActionButton
-            href="https://linkedin.com"
+            href="https://www.linkedin.com/in/suraj-prakhar"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -1427,13 +1427,13 @@ export function InstagramProfileSection({
           </ProfileActionButton>
 
           <ProfileActionButton
-            onClick={() => onOpenInquiry?.('General Collaboration & Inquiries')}
+            href="mailto:spraspra38@gmail.com"
           >
             E-mail
           </ProfileActionButton>
 
           <ProfileActionButton
-            href="tel:"
+            href="tel:+917070857067"
           >
             Phone
           </ProfileActionButton>

@@ -83,11 +83,11 @@ export function ContactFooter({
           <div>
             <dt>Follow me</dt>
             <dd>
-              <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">
+              <a href="https://www.instagram.com/with_spark_/" target="_blank" rel="noopener noreferrer">
                 Instagram
               </a>{' '}
               |{' '}
-              <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">
+              <a href="https://www.linkedin.com/in/suraj-prakhar" target="_blank" rel="noopener noreferrer">
                 LinkedIn
               </a>{' '}
               |{' '}
