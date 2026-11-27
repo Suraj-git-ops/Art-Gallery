@@ -131,49 +131,21 @@ function buildCrossedTuftGeometry(width: number, height: number): THREE.BufferGe
  * into a single radiant spherical bokeh orb without edge-on artifacts.
  */
 function buildFlowerBouquetGeometry(size: number): THREE.BufferGeometry {
-  const positions: number[] = [];
-  const uvs: number[] = [];
-  const cardIndices: number[] = [];
-  const indices: number[] = [];
-
-  const cards = [
-    { xOff: 0, yOff: 0, zOff: 0.02, rotY: 0, rotX: -0.12, s: 1.0 },
-    { xOff: size * 0.16, yOff: size * 0.14, zOff: -size * 0.06, rotY: 0.14, rotX: 0.12, s: 0.72 },
+  const half = size * 0.5;
+  const positions = [
+    -half, -half, 0.02,
+    half, -half, 0.02,
+    half, half, 0.02,
+    -half, half, 0.02,
   ];
-
-  const euler = new THREE.Euler();
-  const quat = new THREE.Quaternion();
-  const v = new THREE.Vector3();
-  let vOffset = 0;
-
-  for (let p = 0; p < cards.length; p++) {
-    const c = cards[p];
-    euler.set(c.rotX, c.rotY, 0);
-    quat.setFromEuler(euler);
-    const half = size * 0.5 * c.s;
-    const pts = [
-      [-half, -half, 0.04],
-      [half, -half, 0.04],
-      [half, half, 0.04],
-      [-half, half, 0.04],
-    ];
-    const cardUvs = [
-      [0, 0],
-      [1, 0],
-      [1, 1],
-      [0, 1],
-    ];
-
-    for (let i = 0; i < 4; i++) {
-      v.set(pts[i][0], pts[i][1], pts[i][2]).applyQuaternion(quat);
-      positions.push(v.x + c.xOff, v.y + c.yOff, v.z + c.zOff);
-      uvs.push(cardUvs[i][0], cardUvs[i][1]);
-      cardIndices.push(p);
-    }
-
-    indices.push(vOffset, vOffset + 1, vOffset + 2, vOffset, vOffset + 2, vOffset + 3);
-    vOffset += 4;
-  }
+  const uvs = [
+    0, 0,
+    1, 0,
+    1, 1,
+    0, 1,
+  ];
+  const cardIndices = [0, 0, 0, 0];
+  const indices = [0, 1, 2, 0, 2, 3];
 
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
@@ -421,18 +393,19 @@ function createBotanicalShaderMaterial(
         if (uIsFlower > 0.5) {
           float orbMix = smoothstep(0.08, 0.78, vHoverMorph);
 
-          // 1. Rest-state soft dreamy daisy wildflower texture
+          // 1. Rest-state soft dreamy daisy wildflower bunches
           vec4 tex = texture2D(uMap, vUv);
           float softAlpha = smoothstep(0.04, 0.62, tex.a);
-          float centerDist = length(vUv - vec2(0.5));
-          float isDisc = 1.0 - smoothstep(0.125, 0.165, centerDist);
+
+          // Isolate golden stamen disc based on warm color saturation (Red >> Blue)
+          float stamenMask = clamp((tex.r - tex.b) * 2.5 - 0.1, 0.0, 1.0);
 
           vec3 dreamyTint = mix(vInstColor, vec3(1.0, 0.96, 0.98), 0.18);
           vec3 petalColor = tex.rgb * dreamyTint;
           vec3 discColor = tex.rgb * mix(vec3(1.0), dreamyTint, 0.15);
-          vec3 baseColor = mix(petalColor, discColor, isDisc);
+          vec3 baseColor = mix(petalColor, discColor, stamenMask);
 
-          vec3 stamenGlow = vec3(1.0, 0.94, 0.72) * isDisc * 0.28;
+          vec3 stamenGlow = vec3(1.0, 0.94, 0.72) * stamenMask * 0.28;
           vec3 hoverDewGlow = vec3(1.0, 0.96, 0.88) * vCursorHover * 0.085;
           vec3 litFlower = baseColor * (0.78 + vLightBoost * 0.56 + vCursorHover * 0.24) + stamenGlow + hoverDewGlow;
           vec3 flowerRgb = mix(fogColor, litFlower, fogged);
@@ -787,7 +760,7 @@ export function BotanicalTunnelCanvas({
         _dummy.rotateZ(localRand() * Math.PI * 2);
         _dummy.rotateX((localRand() - 0.5) * 0.58);
 
-        const s = 0.52 + localRand() * 0.72;
+        const s = 0.36 + localRand() * 0.52;
         _dummy.scale.setScalar(s);
         _dummy.updateMatrix();
         instanced.setMatrixAt(i, _dummy.matrix);
@@ -827,9 +800,9 @@ export function BotanicalTunnelCanvas({
       return instanced;
     };
 
-    // +30% more dreamy luminous wildflower bouquets (1,820 cosmos + 1,820 sprays = 3,640 clusters)
-    const cosmosInstanced = createFlowerLayer(cosmosTex, 1820, 0.68, 7001);
-    const sprayInstanced = createFlowerLayer(sprayTex, 1820, 0.64, 9003);
+    // Delicate natural daisy wildflower bunches (1,820 cosmos 3-clusters + 1,820 spray 2-clusters = 3,640 bouquets)
+    const cosmosInstanced = createFlowerLayer(cosmosTex, 1820, 0.52, 7001);
+    const sprayInstanced = createFlowerLayer(sprayTex, 1820, 0.48, 9003);
     cosmosInstanced.renderOrder = 2;
     sprayInstanced.renderOrder = 3;
     scene.add(cosmosInstanced);
