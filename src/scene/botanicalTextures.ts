@@ -128,14 +128,15 @@ export function createFoliageSprigTexture(maxAnisotropy: number): THREE.CanvasTe
 }
 
 /**
- * Generates natural bunches of 2-3 daisy wildflowers matching the user's reference:
+ * Generates natural daisy wildflowers matching the user's reference:
  * - Variant 'cosmos': 3 distinct daisies of varied sizes nestled in a cozy natural bunch (not concentric).
  * - Variant 'spray': 2 distinct daisies of varied sizes nestled close together.
+ * - Variant 'single': A single prominent hero daisy (not in a bunch), larger in size.
  * - Each daisy features authentic spatulate ray petals, ribbed striations, soft ambient occlusion,
  *   and a rich golden-amber stamen capitulum disc.
  */
 export function createWildflowerTexture(
-  variant: 'cosmos' | 'spray',
+  variant: 'cosmos' | 'spray' | 'single',
   maxAnisotropy: number,
 ): THREE.CanvasTexture {
   const size = 512;
@@ -369,12 +370,15 @@ export function createWildflowerTexture(
     drawDaisy(345, 195, 96, 1.1, 20);
     // Flower 3 (main front daisy nestled close to them)
     drawDaisy(256, 335, 126, 2.2, 30);
-  } else {
+  } else if (variant === 'spray') {
     // 2-Daisy bunch of varied sizes nestled close together
     // Flower 1 (upper companion)
     drawDaisy(310, 195, 115, 0.8, 40);
     // Flower 2 (lower-left main daisy)
     drawDaisy(195, 315, 138, 2.5, 50);
+  } else {
+    // 'single': One prominent, single hero daisy (not in a bunch), larger in size
+    drawDaisy(256, 256, 218, 0.15, 60);
   }
 
   const texture = new THREE.CanvasTexture(canvas);

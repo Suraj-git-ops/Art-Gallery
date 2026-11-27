@@ -610,6 +610,7 @@ export function BotanicalTunnelCanvas({
     const foliageTex = createFoliageSprigTexture(maxAnisotropy);
     const cosmosTex = createWildflowerTexture('cosmos', maxAnisotropy);
     const sprayTex = createWildflowerTexture('spray', maxAnisotropy);
+    const singleDaisyTex = createWildflowerTexture('single', maxAnisotropy);
     const bokehTex = createBokehGlowTexture();
     const butterflyWingTex = createButterflyWingTexture(maxAnisotropy);
 
@@ -717,6 +718,8 @@ export function BotanicalTunnelCanvas({
       count: number,
       baseSize: number,
       seedOffset: number,
+      scaleMin: number = 0.36,
+      scaleMax: number = 0.88,
     ): THREE.InstancedMesh => {
       const geo = buildFlowerBouquetGeometry(baseSize);
       const hoverSeeds = new Float32Array(count);
@@ -760,7 +763,7 @@ export function BotanicalTunnelCanvas({
         _dummy.rotateZ(localRand() * Math.PI * 2);
         _dummy.rotateX((localRand() - 0.5) * 0.58);
 
-        const s = 0.36 + localRand() * 0.52;
+        const s = scaleMin + localRand() * (scaleMax - scaleMin);
         _dummy.scale.setScalar(s);
         _dummy.updateMatrix();
         instanced.setMatrixAt(i, _dummy.matrix);
@@ -800,13 +803,17 @@ export function BotanicalTunnelCanvas({
       return instanced;
     };
 
-    // Delicate natural daisy wildflower bunches (1,820 cosmos 3-clusters + 1,820 spray 2-clusters = 3,640 bouquets)
-    const cosmosInstanced = createFlowerLayer(cosmosTex, 1820, 0.52, 7001);
-    const sprayInstanced = createFlowerLayer(sprayTex, 1820, 0.48, 9003);
+    // Delicate natural daisy wildflower bunches (1,820 cosmos 3-clusters + 1,820 spray 2-clusters)
+    const cosmosInstanced = createFlowerLayer(cosmosTex, 1820, 0.48, 7001, 0.34, 0.72);
+    const sprayInstanced = createFlowerLayer(sprayTex, 1820, 0.44, 9003, 0.34, 0.72);
+    // Prominent single hero daisies (bigger in size, floating individually not in bunches)
+    const singleInstanced = createFlowerLayer(singleDaisyTex, 1450, 0.68, 5501, 0.52, 1.05);
     cosmosInstanced.renderOrder = 2;
     sprayInstanced.renderOrder = 3;
+    singleInstanced.renderOrder = 4;
     scene.add(cosmosInstanced);
     scene.add(sprayInstanced);
+    scene.add(singleInstanced);
 
     // 4. Bioluminescent Flower-Patch Halos & Hover Firefly Bokeh Starfield (1,500 glowing orbs)
     const BOKEH_COUNT = 1500;
@@ -1343,6 +1350,8 @@ export function BotanicalTunnelCanvas({
       (cosmosInstanced.material as THREE.Material).dispose();
       sprayInstanced.geometry.dispose();
       (sprayInstanced.material as THREE.Material).dispose();
+      singleInstanced.geometry.dispose();
+      (singleInstanced.material as THREE.Material).dispose();
       bokehGeo.dispose();
       bokehMat.dispose();
       wingPlaneGeo.dispose();
@@ -1351,6 +1360,7 @@ export function BotanicalTunnelCanvas({
       foliageTex.dispose();
       cosmosTex.dispose();
       sprayTex.dispose();
+      singleDaisyTex.dispose();
       bokehTex.dispose();
       butterflyWingTex.dispose();
       envRT.dispose();
