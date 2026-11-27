@@ -52,13 +52,13 @@ function buildFilmGrainDataUrl(): string {
 
 export interface FilmGrainOverlayProps {
   visible?: boolean;
-  /** Effective opacity of the grain overlay. Defaults to 0.405 (50% reduction from original 0.81). */
+  /** Effective opacity of the grain overlay. Defaults to 0.5265 (30% increase from 0.405). */
   opacity?: number;
 }
 
 export function FilmGrainOverlay({
   visible = true,
-  opacity = 0.405,
+  opacity = 0.5265,
 }: FilmGrainOverlayProps) {
   const [grainUrl, setGrainUrl] = useState<string>('');
 
