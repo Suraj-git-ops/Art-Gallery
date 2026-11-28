@@ -294,20 +294,18 @@ export default function SlideCommit({
         </motion.div>
 
         {/* Done State Label (when on other side) */}
-        {isDone && (
+        {isDone && doneLabel ? (
           <motion.div
             initial={{ opacity: 0, x: -6 }}
             animate={{ opacity: 0.9, x: 0 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
             className="slide-commit__done-label"
           >
-            {doneLabel || (
-              <span className="slide-commit__done-text font-editorial italic text-xs tracking-wide">
-                The Other Side
-              </span>
-            )}
+            <span className="slide-commit__done-text font-editorial italic text-xs tracking-wide">
+              {doneLabel}
+            </span>
           </motion.div>
-        )}
+        ) : null}
 
         {/* The Sliding Knob (Circular Gold Pill) */}
         <motion.div
