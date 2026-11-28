@@ -331,11 +331,11 @@ export default function SlideCommit({
           onKeyDown={onKeyDown}
           whileHover={{
             scale: 1.05,
-            boxShadow: '0 0 18px rgba(255, 213, 28, 0.7), 0 2px 8px rgba(0,0,0,0.5)',
+            boxShadow: '0 0 9px rgba(255, 213, 28, 0.35), 0 2px 6px rgba(0,0,0,0.4)',
           }}
           whileTap={{
             scale: 1.02,
-            boxShadow: '0 0 22px rgba(255, 213, 28, 0.85), 0 2px 6px rgba(0,0,0,0.6)',
+            boxShadow: '0 0 11px rgba(255, 213, 28, 0.42), 0 2px 5px rgba(0,0,0,0.5)',
           }}
         >
           {isDone ? (

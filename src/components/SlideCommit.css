@@ -19,8 +19,8 @@
   height: 100%;
   box-sizing: border-box;
   background-color: #000000;
-  border: 1px solid rgba(255, 213, 28, 0.7);
-  box-shadow: 0 0 12px rgba(255, 213, 28, 0.12);
+  border: 1px solid rgba(255, 213, 28, 0.6);
+  box-shadow: 0 0 6px rgba(255, 213, 28, 0.06);
   overflow: hidden;
   touch-action: none;
   transition:
@@ -29,8 +29,8 @@
 }
 
 .slide-commit:hover .slide-commit__track {
-  border-color: rgba(255, 213, 28, 0.95);
-  box-shadow: 0 0 18px rgba(255, 213, 28, 0.28);
+  border-color: rgba(255, 213, 28, 0.85);
+  box-shadow: 0 0 9px rgba(255, 213, 28, 0.14);
 }
 
 /* Soft Golden Fill Trail Behind Knob */
@@ -41,15 +41,15 @@
   height: calc(100% - 8px);
   background: linear-gradient(
     90deg,
-    rgba(255, 213, 28, 0.12) 0%,
-    rgba(255, 213, 28, 0.35) 60%,
-    rgba(255, 213, 28, 0.65) 100%
+    rgba(255, 213, 28, 0.06) 0%,
+    rgba(255, 213, 28, 0.18) 60%,
+    rgba(255, 213, 28, 0.32) 100%
   );
   pointer-events: none;
   will-change: width;
 }
 
-/* Shimmering Editorial Label */
+/* Simple Clean Yellow Editorial Label (No Glow) */
 .slide-commit__label {
   position: absolute;
   inset: 0;
@@ -69,20 +69,12 @@
 }
 
 .slide-commit__text-shimmer {
-  background: linear-gradient(
-    90deg,
-    rgba(255, 213, 28, 0.75) 0%,
-    rgba(255, 213, 28, 1) 35%,
-    #ffffff 50%,
-    rgba(255, 213, 28, 1) 65%,
-    rgba(255, 213, 28, 0.75) 100%
-  );
-  background-size: 200% auto;
-  color: transparent;
-  -webkit-background-clip: text;
-  background-clip: text;
-  animation: slide-text-shimmer 3.2s ease-in-out infinite;
-  text-shadow: 0 0 16px rgba(255, 213, 28, 0.25);
+  color: #ffd51c;
+  background: none;
+  -webkit-background-clip: unset;
+  background-clip: unset;
+  animation: none;
+  text-shadow: none;
 }
 
 @keyframes slide-text-shimmer {
@@ -121,8 +113,8 @@
   background-color: #ffd51c;
   color: #111111;
   box-shadow:
-    0 2px 8px rgba(0, 0, 0, 0.5),
-    0 0 12px rgba(255, 213, 28, 0.45);
+    0 2px 6px rgba(0, 0, 0, 0.45),
+    0 0 6px rgba(255, 213, 28, 0.22);
   cursor: grab;
   touch-action: none;
   outline: none;
@@ -136,8 +128,8 @@
 .slide-commit[data-phase='done'] .slide-commit__knob {
   cursor: pointer;
   box-shadow:
-    0 2px 8px rgba(0, 0, 0, 0.5),
-    0 0 16px rgba(255, 213, 28, 0.65);
+    0 2px 6px rgba(0, 0, 0, 0.45),
+    0 0 8px rgba(255, 213, 28, 0.32);
 }
 
 @media (prefers-reduced-motion: reduce) {
