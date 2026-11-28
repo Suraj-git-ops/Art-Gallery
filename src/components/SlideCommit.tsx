@@ -8,8 +8,7 @@ import {
   animate,
   type PanInfo,
 } from 'motion/react';
-import { HugeiconsIcon } from '@hugeicons/react';
-import { ArrowRight02Icon, Tick02Icon } from '@hugeicons/core-free-icons';
+import { ArrowRight, Check } from 'lucide-react';
 
 import './SlideCommit.css';
 
@@ -349,9 +348,9 @@ export default function SlideCommit({
               className="flex items-center justify-center text-[#111111]"
             >
               {hot ? (
-                <HugeiconsIcon icon={ArrowRight02Icon} className="rotate-180" size={iconSize} strokeWidth={2.8} />
+                <ArrowRight className="rotate-180" size={iconSize} strokeWidth={2.8} />
               ) : (
-                <HugeiconsIcon icon={Tick02Icon} size={iconSize} strokeWidth={2.8} />
+                <Check size={iconSize} strokeWidth={2.8} />
               )}
             </motion.div>
           ) : (
@@ -366,7 +365,7 @@ export default function SlideCommit({
               }}
               className="flex items-center justify-center text-[#111111]"
             >
-              {icon ?? <HugeiconsIcon icon={ArrowRight02Icon} size={iconSize} strokeWidth={2.6} />}
+              {icon ?? <ArrowRight size={iconSize} strokeWidth={2.6} />}
             </motion.div>
           )}
         </motion.div>
